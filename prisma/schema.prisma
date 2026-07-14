@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Subscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  status         Status    @default(PENDING)
+  verifyToken    String?   @unique
+  unsubToken     String    @unique @default(cuid())
+  createdAt      DateTime  @default(now())
+  verifiedAt     DateTime?
+  unsubscribedAt DateTime?
+  frequency      Frequency @default(EVERY_POST)
+
+  @@index([status])
+}
+
+model SentEmail {
+  id             String   @id @default(cuid())
+  postSlug       String
+  sentAt         DateTime @default(now())
+  recipientCount Int
+
+  @@index([postSlug])
+}
+
+enum Status {
+  PENDING
+  ACTIVE
+  UNSUBSCRIBED
+}
+
+enum Frequency {
+  EVERY_POST
+  WEEKLY
+}

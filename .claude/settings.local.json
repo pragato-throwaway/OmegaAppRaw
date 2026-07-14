@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(aws cloudformation describe-stacks *)"
+    ]
+  },
+  "enabledPlugins": {
+    "aws-core@claude-plugins-official": true
+  }
+}
